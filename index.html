@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="MACTO MOTORS — Auto Care & Workshop Management">
+<title>MACTO MOTORS | Auto Care & Workshop Management</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MACTO <small>MOTORS</small></span></a>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-page="overview">▦ <span>Overview</span></button>
+  <button class="nav" data-page="customers">♙ <span>Customers</span></button>
+  <button class="nav" data-page="vehicles">▰ <span>Vehicles</span></button>
+  <button class="nav" data-page="repairs">⚙ <span>Repair jobs</span></button>
+  <button class="nav" data-page="services">✧ <span>Services</span></button>
+  <button class="nav" data-page="inventory">▤ <span>Inventory</span></button>
+  <button class="nav" data-page="invoices">▧ <span>Invoices</span></button>
+  <div class="sidebar-bottom"><div class="status-dot"></div><span>Workshop workspace</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="menu" id="menu">☰</button><div><div class="eyebrow">WORKSHOP MANAGEMENT</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><span class="today" id="today"></span><div class="avatar">MM</div></div></header>
+<section class="page" id="overview">
+ <div class="welcome"><div><div class="eyebrow light">WELCOME TO YOUR WORKSPACE</div><h2>Keep every vehicle<br>moving forward.</h2><p>Manage your workshop operations from one clear dashboard.</p><button class="primary" data-go="repairs">＋ Create repair job</button></div><div class="hero-art"><div class="ring"></div><div class="car">🚘</div><div class="hero-caption">PRECISION • SERVICE • TRUST</div></div></div>
+ <div class="stats">
+  <article class="stat"><span class="stat-icon blue">♙</span><div><small>Total customers</small><strong id="countCustomers">0</strong><em>Saved in this browser</em></div></article>
+  <article class="stat"><span class="stat-icon violet">▰</span><div><small>Vehicles</small><strong id="countVehicles">0</strong><em>Registered vehicles</em></div></article>
+  <article class="stat"><span class="stat-icon orange">⚙</span><div><small>Repair jobs</small><strong id="countRepairs">0</strong><em>All job records</em></div></article>
+  <article class="stat"><span class="stat-icon green">▧</span><div><small>Invoices</small><strong id="countInvoices">0</strong><em>Created invoices</em></div></article>
+ </div>
+ <div class="section-head"><div><div class="eyebrow">WORKSHOP ACTIVITY</div><h3>Recent repair jobs</h3></div><button class="outline" data-go="repairs">View all jobs →</button></div>
+ <div class="panel table-wrap"><table><thead><tr><th>JOB ID</th><th>VEHICLE</th><th>ISSUE</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="recentJobs"><tr><td colspan="5" class="empty">No repair jobs yet. Add your first job to get started.</td></tr></tbody></table></div>
+ <p class="notice">Demo mode: records are stored in this browser using local storage. This GitHub Pages version does not connect to PHP or MySQL.</p>
+</section>
+<section class="page hidden" id="customers"><div class="section-head"><div><div class="eyebrow">CUSTOMER DIRECTORY</div><h3>Customers</h3></div><button class="primary" data-modal="customer">＋ Add customer</button></div><div class="panel table-wrap"><table><thead><tr><th>NAME</th><th>PHONE</th><th>EMAIL</th></tr></thead><tbody id="customerRows"></tbody></table></div></section>
+<section class="page hidden" id="vehicles"><div class="section-head"><div><div class="eyebrow">VEHICLE REGISTER</div><h3>Vehicles</h3></div><button class="primary" data-modal="vehicle">＋ Add vehicle</button></div><div class="panel table-wrap"><table><thead><tr><th>REGISTRATION</th><th>MAKE / MODEL</th><th>OWNER</th><th>YEAR</th></tr></thead><tbody id="vehicleRows"></tbody></table></div></section>
+<section class="page hidden" id="repairs"><div class="section-head"><div><div class="eyebrow">SERVICE WORKFLOW</div><h3>Repair jobs</h3></div><button class="primary" data-modal="repair">＋ New repair job</button></div><div class="panel table-wrap"><table><thead><tr><th>JOB ID</th><th>VEHICLE</th><th>ISSUE</th><th>DATE</th><th>STATUS</th></tr></thead><tbody id="repairRows"></tbody></table></div></section>
+<section class="page hidden" id="services"><div class="section-head"><div><div class="eyebrow">WHAT WE DO</div><h3>Workshop services</h3></div><button class="primary" data-modal="service">＋ Add service</button></div><div class="service-grid" id="serviceGrid"></div></section>
+<section class="page hidden" id="inventory"><div class="section-head"><div><div class="eyebrow">PARTS CONTROL</div><h3>Inventory</h3></div><button class="primary" data-modal="part">＋ Add part</button></div><div class="panel table-wrap"><table><thead><tr><th>PART</th><th>CODE</th><th>QUANTITY</th><th>UNIT PRICE</th></tr></thead><tbody id="partRows"></tbody></table></div></section>
+<section class="page hidden" id="invoices"><div class="section-head"><div><div class="eyebrow">BILLING</div><h3>Invoices</h3></div><button class="primary" data-modal="invoice">＋ Create invoice</button></div><div class="panel table-wrap"><table><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>DESCRIPTION</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="invoiceRows"></tbody></table></div></section>
+</main>
+<div class="modal-backdrop hidden" id="modalBackdrop"><form class="modal" id="dataForm"><div class="modal-head"><div><div class="eyebrow">NEW RECORD</div><h3 id="modalTitle">Add record</h3></div><button type="button" class="close" id="closeModal">×</button></div><div id="formFields"></div><button class="primary full" type="submit">Save record</button></form></div>
+<script src="assets/app.js"></script>
+</body></html>
